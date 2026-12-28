@@ -1,17 +1,3 @@
-study_logs/
-├── db/                  # SQL schemas, views, and sample seed data
-│   └── schema.sql
-├── backend/             # FastAPI Python app (Month 1)
-├── frontend/            # Simple peer-viewing web UI (Month 2)
-├── nginx/               # Reverse proxy & TLS config (Month 2)
-├── tests/               # pytest test suite (Month 2)
-├── terraform/           # AWS VPC, EC2, and RDS/Postgres IaC (Month 3)
-├── docker-compose.yml   # Local container orchestration (Month 2)
-├── .gitignore           # Blocks .env, __pycache__, raw CSVs, etc.
-└── README.md
-
-
-
 ```mermaid
 flowchart LR
     subgraph Clients ["Clients (Month 2–3)"]
