@@ -1,20 +1,20 @@
 ```mermaid
 flowchart LR
-    subgraph Clients ["Clients (Month 2–3)"]
+    subgraph Clients ["Clients"]
         Browser[Trainee Browser]
         GAS[Google Sheets / GAS]
         PBI[Power BI]
     end
 
-    Nginx["Nginx (Reverse Proxy)<br/>Month 2 · Port 80/443"]
+    subgraph Docker ["🐳 Docker Compose (Month 2)"]
+        Nginx["Container 1: nginx<br/>Port 80 (Public Door)<br/>Web Server + Reverse Proxy"]
+        API["Container 2: api<br/>main.py + Uvicorn<br/>Port 8000 (Internal)"]
+        DB[("Container 3: db<br/>PostgreSQL + schema.sql<br/>Port 5432 (Internal)")]
 
-    subgraph Month 1
-        FastAPI["FastAPI + Uvicorn<br/>Port 8000"]
-        DB[("PostgreSQL<br/>Port 5432<br/>")]
-        FastAPI <-->|SQL / psycopg| DB
+        Nginx <-->|Forwards /api/*| API
+        API <-->|psycopg + .env| DB
     end
 
     Browser <-->|HTTPS| Nginx
     GAS <-->|HTTPS JSON| Nginx
     PBI <-->|HTTPS JSON| Nginx
-    Nginx <-->|HTTP| FastAPI

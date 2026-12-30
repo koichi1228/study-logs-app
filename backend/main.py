@@ -22,14 +22,14 @@ if not DATABASE_URL:
 app = FastAPI()
 @app.get("/health")
 def health_check():
-    with psycopg.connect("DATABASE_URL") as conn:
+    with psycopg.connect(DATABASE_URL) as conn:
         with conn.cursor(row_factory=dict_row) as cur:
             cur.execute("SELECT 1;")
     return {"status": "ok", "database": "connected"}
 
 @app.get("/api/v1/study-logs")
 def get_study_logs():
-    with psycopg.connect("DATABASE_URL") as conn:
+    with psycopg.connect(DATABASE_URL) as conn:
         with conn.cursor(row_factory=dict_row) as cur:
             cur.execute("SELECT * FROM v_study_logs_analytics;")
             rows = cur.fetchall()
@@ -53,7 +53,7 @@ class StudyLogCreate(BaseModel):
 @app.post("/api/v1/study-logs")
 def upsert_study_log(log: StudyLogCreate):
     try:
-        with psycopg.connect("DATABASE_URL") as conn:
+        with psycopg.connect(DATABASE_URL) as conn:
             with conn.cursor() as cur:
                 cur.execute(
                     """
