@@ -18,6 +18,6 @@ CREATE TABLE study_logs (
     duration_minutes INT NOT NULL CHECK (duration_minutes > 0 AND duration_minutes <= 1440),
     questions_attempted INT CHECK (questions_attempted >= 0),
     score_pct NUMERIC(5,2) CHECK (score_pct BETWEEN 0 AND 100),
-    topic TEXT NOT NULL,
+    topics TEXT[] NOT NULL,
     notes TEXT
 );

@@ -41,7 +41,7 @@ class StudyLogCreate(BaseModel):
     employee_id         : str               = Field(..., min_length=3)
     cert_name           : str
     material            : str
-    topic               : str
+    topics              : list[str]
     study_category      : Literal["業務中", "業務外", "休日"]
     study_date          : date
     duration_minutes    : int               = Field(..., gt=0, le=1440)
@@ -60,7 +60,7 @@ def upsert_study_log(log: StudyLogCreate):
                     INSERT INTO study_logs (
                         source_row_id, cert_name, study_category, employee_id,
                         study_date, material, duration_minutes,
-                        questions_attempted, score_pct, topic, notes
+                        questions_attempted, score_pct, topics, notes
                     )
                     VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)  
                     ON CONFLICT (source_row_id) DO UPDATE
@@ -68,7 +68,7 @@ def upsert_study_log(log: StudyLogCreate):
                         duration_minutes    = EXCLUDED.duration_minutes,
                         questions_attempted = EXCLUDED.questions_attempted,
                         score_pct           = EXCLUDED.score_pct,
-                        topic               = EXCLUDED.topic,
+                        topics              = EXCLUDED.topics,
                         notes               = EXCLUDED.notes,
                         updated_at          = NOW();
                     """,

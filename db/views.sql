@@ -7,7 +7,7 @@ SELECT
     s.cert_name, 
     s.study_category, 
     s.material, 
-    s.topic, 
+    s.topics, 
     s.duration_minutes, 
     s.questions_attempted, 
     s.score_pct, 
